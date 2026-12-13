@@ -6,13 +6,6 @@ import { useLanguage } from '@/lib/language-context';
 export default function Home() {
   const { t } = useLanguage();
 
-  const stats = [
-    { number: '10K+', label: 'Community Members' },
-    { number: '500+', label: 'Mentors' },
-    { number: '1000+', label: 'Projects Completed' },
-    { number: '50+', label: 'Countries' },
-  ];
-
   const features = [
     {
       icon: '👥',
@@ -86,18 +79,6 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Animated Elements */}
-          <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-8 animate-slide-up">
-            {stats.map((stat, index) => (
-              <div
-                key={index}
-                className="text-center p-6 bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2"
-              >
-                <div className="text-4xl font-bold text-primary-600 mb-2">{stat.number}</div>
-                <div className="text-gray-600 dark:text-gray-400">{stat.label}</div>
-              </div>
-            ))}
-          </div>
         </div>
 
         {/* Decorative Elements */}
@@ -189,54 +170,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Testimonials Section */}
-      <section className="py-20 bg-white dark:bg-gray-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="section-title">Success Stories</h2>
-            <p className="section-subtitle">Hear from our community members</p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[
-              {
-                name: 'Amina Hassan',
-                role: 'Cloud Engineer',
-                country: '🇰🇪 Kenya',
-                quote: 'Upepo Network helped me land my dream job at a top tech company. The mentorship and community support were invaluable!',
-              },
-              {
-                name: 'Jean-Pierre Mbeki',
-                role: 'DevOps Specialist',
-                country: '🇨🇩 DRC',
-                quote: 'The challenges and projects here pushed me to level up my skills. I\'ve grown more in 6 months than in 2 years alone.',
-              },
-              {
-                name: 'Fatima Osei',
-                role: 'Cybersecurity Analyst',
-                country: '🇬🇭 Ghana',
-                quote: 'Being part of Upepo Network opened doors I never knew existed. The network is truly global and supportive.',
-              },
-            ].map((testimonial, index) => (
-              <div key={index} className="card">
-                <div className="mb-4">
-                  <div className="flex items-center space-x-2 mb-2">
-                    <div className="w-12 h-12 bg-gradient-to-br from-primary-400 to-accent-400 rounded-full flex items-center justify-center text-white font-bold text-xl">
-                      {testimonial.name.charAt(0)}
-                    </div>
-                    <div>
-                      <div className="font-bold text-gray-900 dark:text-white">{testimonial.name}</div>
-                      <div className="text-sm text-gray-600 dark:text-gray-400">{testimonial.role}</div>
-                    </div>
-                  </div>
-                  <div className="text-sm text-gray-500">{testimonial.country}</div>
-                </div>
-                <p className="text-gray-600 dark:text-gray-400 italic">"{testimonial.quote}"</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
     </div>
   );
 }

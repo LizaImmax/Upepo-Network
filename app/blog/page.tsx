@@ -29,116 +29,7 @@ export default function BlogPage() {
     { id: 'Events', label: t.blog.filterEvents, icon: '🎉' },
   ];
 
-  const blogPosts: BlogPost[] = [
-    {
-      id: 1,
-      title: 'Upepo Network Launches New Mentorship Program',
-      excerpt: 'We\'re excited to announce our new 1:1 mentorship program connecting junior developers with senior professionals across Africa.',
-      category: 'News',
-      author: 'Admin Team',
-      authorRole: 'Upepo Network',
-      date: '2025-11-10',
-      readTime: 5,
-      image: '📢',
-      tags: ['mentorship', 'announcement', 'community'],
-    },
-    {
-      id: 2,
-      title: 'From Bootcamp to Cloud Engineer: Sarah\'s Journey',
-      excerpt: 'How Sarah went from zero coding experience to landing a cloud engineering role at a Fortune 500 company in just 18 months.',
-      category: 'Success',
-      author: 'Sarah Omondi',
-      authorRole: 'Cloud Engineer',
-      date: '2025-11-08',
-      readTime: 8,
-      image: '🚀',
-      tags: ['success story', 'cloud', 'career'],
-    },
-    {
-      id: 3,
-      title: 'Complete Guide to AWS Solutions Architect Certification',
-      excerpt: 'Everything you need to know to pass the AWS SAA-C03 exam, including study resources, tips, and common pitfalls.',
-      category: 'Tutorials',
-      author: 'Mohamed El-Sayed',
-      authorRole: 'AWS Certified',
-      date: '2025-11-05',
-      readTime: 12,
-      image: '☁️',
-      tags: ['AWS', 'certification', 'tutorial'],
-    },
-    {
-      id: 4,
-      title: 'Upepo Network Monthly Challenge: Kubernetes Edition',
-      excerpt: 'Join our November challenge to build and deploy a microservices application on Kubernetes. Prizes and certificates await!',
-      category: 'Events',
-      author: 'Events Team',
-      authorRole: 'Upepo Network',
-      date: '2025-11-01',
-      readTime: 6,
-      image: '🏆',
-      tags: ['challenge', 'kubernetes', 'devops'],
-    },
-    {
-      id: 5,
-      title: 'Building Secure CI/CD Pipelines with GitHub Actions',
-      excerpt: 'Learn how to create automated, secure deployment pipelines using GitHub Actions, Docker, and best security practices.',
-      category: 'Tutorials',
-      author: 'Chioma Nwankwo',
-      authorRole: 'DevOps Engineer',
-      date: '2025-10-28',
-      readTime: 15,
-      image: '⚙️',
-      tags: ['DevOps', 'CI/CD', 'security'],
-    },
-    {
-      id: 6,
-      title: 'Breaking Into Cybersecurity: A Beginner\'s Roadmap',
-      excerpt: 'Your complete guide to starting a career in cybersecurity, from foundational skills to landing your first job.',
-      category: 'Tutorials',
-      author: 'Youssef Benani',
-      authorRole: 'Security Researcher',
-      date: '2025-10-25',
-      readTime: 10,
-      image: '🔐',
-      tags: ['cybersecurity', 'career', 'beginners'],
-    },
-    {
-      id: 7,
-      title: 'Upepo Network Reaches 30,000 Members Milestone',
-      excerpt: 'Celebrating our growing community and the incredible achievements of our members across 50+ countries.',
-      category: 'News',
-      author: 'Admin Team',
-      authorRole: 'Upepo Network',
-      date: '2025-10-20',
-      readTime: 4,
-      image: '🎉',
-      tags: ['milestone', 'community', 'celebration'],
-    },
-    {
-      id: 8,
-      title: 'How I Landed 5 Job Offers in 3 Months',
-      excerpt: 'Jean-Pierre shares his job search strategy, interview preparation techniques, and negotiation tips.',
-      category: 'Success',
-      author: 'Jean-Pierre Kamau',
-      authorRole: 'Data Science Manager',
-      date: '2025-10-15',
-      readTime: 9,
-      image: '💼',
-      tags: ['job search', 'interviews', 'career'],
-    },
-    {
-      id: 9,
-      title: 'Introduction to Terraform: Infrastructure as Code',
-      excerpt: 'Learn the basics of Terraform and how to manage your cloud infrastructure with code. Includes hands-on examples.',
-      category: 'Tutorials',
-      author: 'Zainab Abdullahi',
-      authorRole: 'Cloud Architect',
-      date: '2025-10-10',
-      readTime: 14,
-      image: '🏗️',
-      tags: ['terraform', 'IaC', 'cloud'],
-    },
-  ];
+  const blogPosts: BlogPost[] = []; // Add real entries here, with permission. No sample people or numbers.
 
   const filteredPosts = selectedCategory === 'All' 
     ? blogPosts 
@@ -242,6 +133,15 @@ export default function BlogPage() {
               {selectedCategory !== 'All' && ` in ${selectedCategory}`}
             </p>
           </div>
+
+          {blogPosts.length === 0 && (
+            <div className="card text-center max-w-2xl mx-auto">
+              <div className="text-5xl mb-4">✍️</div>
+              <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">The first posts are on their way</h3>
+              <p className="text-gray-600 dark:text-gray-400 mb-6">Have a story, a tutorial or a career lesson to share with the community? We&apos;d love to publish it.</p>
+              <Link href="/contact" className="btn-primary inline-block">Pitch a post</Link>
+            </div>
+          )}
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {filteredPosts.slice(selectedCategory === 'All' ? 1 : 0).map((post) => (
