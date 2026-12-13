@@ -2,6 +2,7 @@
 
 import { useLanguage } from '@/lib/language-context';
 import { useState } from 'react';
+import Link from 'next/link';
 
 type Mentor = {
   id: number;
@@ -33,142 +34,7 @@ export default function MentorsPage() {
     { id: 'Web', label: t.mentors.filterWeb, icon: '🌐' },
   ];
 
-  const mentors: Mentor[] = [
-    {
-      id: 1,
-      name: 'Sarah Omondi',
-      role: 'Senior Cloud Architect',
-      company: 'AWS',
-      expertise: ['Cloud', 'DevOps'],
-      country: 'Kenya',
-      flag: '🇰🇪',
-      bio: 'AWS certified professional with 10+ years helping companies migrate to the cloud.',
-      experience: '10+ years',
-      sessions: 150,
-      rating: 4.9,
-      image: 'SO',
-      linkedin: '#',
-      twitter: '#',
-    },
-    {
-      id: 2,
-      name: 'Mohamed El-Sayed',
-      role: 'Cybersecurity Lead',
-      company: 'Microsoft',
-      expertise: ['Security', 'Cloud'],
-      country: 'Egypt',
-      flag: '🇪🇬',
-      bio: 'Security expert specializing in cloud security and threat detection.',
-      experience: '8+ years',
-      sessions: 120,
-      rating: 4.8,
-      image: 'ME',
-    },
-    {
-      id: 3,
-      name: 'Chioma Nwankwo',
-      role: 'DevOps Engineer',
-      company: 'Google',
-      expertise: ['DevOps', 'Cloud'],
-      country: 'Nigeria',
-      flag: '🇳🇬',
-      bio: 'Passionate about CI/CD, Kubernetes, and infrastructure automation.',
-      experience: '7+ years',
-      sessions: 95,
-      rating: 4.9,
-      image: 'CN',
-      linkedin: '#',
-    },
-    {
-      id: 4,
-      name: 'Jean-Pierre Kamau',
-      role: 'Data Science Manager',
-      company: 'IBM',
-      expertise: ['Data'],
-      country: 'Rwanda',
-      flag: '🇷🇼',
-      bio: 'Machine learning and AI expert helping startups leverage data.',
-      experience: '9+ years',
-      sessions: 88,
-      rating: 4.7,
-      image: 'JK',
-      twitter: '#',
-    },
-    {
-      id: 5,
-      name: 'Amara Okafor',
-      role: 'Full Stack Developer',
-      company: 'Shopify',
-      expertise: ['Web', 'Cloud'],
-      country: 'Ghana',
-      flag: '🇬🇭',
-      bio: 'Building scalable web applications with React, Node.js, and cloud technologies.',
-      experience: '6+ years',
-      sessions: 110,
-      rating: 4.8,
-      image: 'AO',
-      linkedin: '#',
-    },
-    {
-      id: 6,
-      name: 'Youssef Benani',
-      role: 'Security Researcher',
-      company: 'Cloudflare',
-      expertise: ['Security'],
-      country: 'Morocco',
-      flag: '🇲🇦',
-      bio: 'Penetration testing and security research specialist.',
-      experience: '5+ years',
-      sessions: 75,
-      rating: 4.9,
-      image: 'YB',
-    },
-    {
-      id: 7,
-      name: 'Zainab Abdullahi',
-      role: 'Cloud Solutions Architect',
-      company: 'Azure',
-      expertise: ['Cloud', 'DevOps'],
-      country: 'Somalia',
-      flag: '🇸🇴',
-      bio: 'Azure expert helping organizations optimize their cloud infrastructure.',
-      experience: '8+ years',
-      sessions: 105,
-      rating: 4.8,
-      image: 'ZA',
-      linkedin: '#',
-      twitter: '#',
-    },
-    {
-      id: 8,
-      name: 'Kwame Mensah',
-      role: 'Site Reliability Engineer',
-      company: 'Netflix',
-      expertise: ['DevOps', 'Cloud'],
-      country: 'Ghana',
-      flag: '🇬🇭',
-      bio: 'Ensuring 99.99% uptime for global applications at scale.',
-      experience: '7+ years',
-      sessions: 92,
-      rating: 4.9,
-      image: 'KM',
-    },
-    {
-      id: 9,
-      name: 'Fatima Hassan',
-      role: 'Data Engineer',
-      company: 'Spotify',
-      expertise: ['Data', 'Cloud'],
-      country: 'Sudan',
-      flag: '🇸🇩',
-      bio: 'Building data pipelines and analytics platforms for millions of users.',
-      experience: '6+ years',
-      sessions: 68,
-      rating: 4.7,
-      image: 'FH',
-      linkedin: '#',
-    },
-  ];
+  const mentors: Mentor[] = []; // Add real entries here, with permission. No sample people or numbers.
 
   const filteredMentors = selectedCategory === 'All' 
     ? mentors 
@@ -185,20 +51,6 @@ export default function MentorsPage() {
           <p className="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">
             {t.mentors.subtitle}
           </p>
-          <div className="flex items-center justify-center space-x-8 text-lg">
-            <div className="flex items-center space-x-2">
-              <span className="text-3xl">👥</span>
-              <span>{mentors.length}+ Mentors</span>
-            </div>
-            <div className="flex items-center space-x-2">
-              <span className="text-3xl">⭐</span>
-              <span>4.8+ Average Rating</span>
-            </div>
-            <div className="flex items-center space-x-2">
-              <span className="text-3xl">🎓</span>
-              <span>1000+ Sessions</span>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -227,12 +79,23 @@ export default function MentorsPage() {
       {/* Mentors Grid */}
       <section className="py-20 bg-gradient-to-br from-primary-50 to-accent-50 dark:from-gray-800 dark:to-gray-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-8 text-center">
+          <div className="mb-8 text-center" hidden={mentors.length === 0}>
             <p className="text-gray-600 dark:text-gray-400">
               Showing {filteredMentors.length} mentor{filteredMentors.length !== 1 ? 's' : ''}
               {selectedCategory !== 'All' && ` in ${selectedCategory}`}
             </p>
           </div>
+
+          {mentors.length === 0 && (
+            <div className="card text-center max-w-2xl mx-auto">
+              <div className="text-5xl mb-4">🤝</div>
+              <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Our first mentors are joining now</h3>
+              <p className="text-gray-600 dark:text-gray-400 mb-6">
+                We list mentors only once they have agreed to be shown here. Want to mentor, or looking for one? Get in touch.
+              </p>
+              <Link href="/contact" className="btn-primary inline-block">Contact us</Link>
+            </div>
+          )}
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {filteredMentors.map((mentor) => (

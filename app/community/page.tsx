@@ -13,7 +13,6 @@ export default function CommunityPage() {
       name: t.community.discord,
       description: t.community.discordDesc,
       icon: '💬',
-      members: '8,500+',
       color: 'from-indigo-500 to-purple-500',
       link: '#',
       features: ['Real-time chat', 'Voice channels', 'Project collaboration', 'Code reviews'],
@@ -23,7 +22,6 @@ export default function CommunityPage() {
       name: t.community.slack,
       description: t.community.slackDesc,
       icon: '💼',
-      members: '5,200+',
       color: 'from-purple-500 to-pink-500',
       link: '#',
       features: ['Professional networking', 'Job postings', 'Industry discussions', 'Mentor matching'],
@@ -33,7 +31,6 @@ export default function CommunityPage() {
       name: t.community.whatsapp,
       description: t.community.whatsappDesc,
       icon: '💚',
-      members: '12,000+',
       color: 'from-green-500 to-emerald-500',
       link: '#',
       features: ['Quick updates', 'Regional groups', 'Event announcements', 'Daily tips'],
@@ -43,7 +40,6 @@ export default function CommunityPage() {
       name: t.community.telegram,
       description: t.community.telegramDesc,
       icon: '✈️',
-      members: '6,800+',
       color: 'from-blue-500 to-cyan-500',
       link: '#',
       features: ['Tech news', 'Resource sharing', 'Community polls', 'Bot integrations'],
@@ -53,7 +49,6 @@ export default function CommunityPage() {
       name: t.community.linkedin,
       description: t.community.linkedinDesc,
       icon: '🔗',
-      members: '15,000+',
       color: 'from-blue-600 to-blue-400',
       link: '#',
       features: ['Professional connections', 'Thought leadership', 'Career opportunities', 'Industry insights'],
@@ -75,13 +70,6 @@ export default function CommunityPage() {
     { name: '#jobs', emoji: '💼', description: 'Job opportunities' },
   ];
 
-  const stats = [
-    { number: '30K+', label: 'Total Members', icon: '👥' },
-    { number: '150+', label: 'Countries', icon: '🌍' },
-    { number: '24/7', label: 'Active Community', icon: '⚡' },
-    { number: '1000+', label: 'Daily Messages', icon: '💬' },
-  ];
-
   return (
     <div className="overflow-x-hidden">
       {/* Hero Section */}
@@ -93,21 +81,6 @@ export default function CommunityPage() {
           <p className="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">
             {t.community.subtitle}
           </p>
-        </div>
-      </section>
-
-      {/* Stats Section */}
-      <section className="py-12 bg-white dark:bg-gray-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {stats.map((stat, index) => (
-              <div key={index} className="text-center">
-                <div className="text-5xl mb-2">{stat.icon}</div>
-                <div className="text-4xl font-bold text-primary-600 mb-2">{stat.number}</div>
-                <div className="text-gray-600 dark:text-gray-400">{stat.label}</div>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -131,7 +104,6 @@ export default function CommunityPage() {
                 <div className="relative p-8 text-white">
                   <div className="text-6xl mb-4">{platform.icon}</div>
                   <h3 className="text-3xl font-bold mb-2">{platform.name}</h3>
-                  <div className="text-2xl font-semibold mb-4">{platform.members} {t.community.members}</div>
                   <p className="text-white/90 mb-6">{platform.description}</p>
                   
                   {hoveredPlatform === platform.id && (

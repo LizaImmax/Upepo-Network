@@ -245,11 +245,11 @@ export default function ContactPage() {
                 
                 <div className="space-y-4 mb-8">
                   <a
-                    href="mailto:hello@upeponetwork.com"
+                    href="mailto:upepoecosystem@gmail.com"
                     className="flex items-center space-x-3 text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
                   >
                     <span className="text-2xl">📧</span>
-                    <span className="font-medium">hello@upeponetwork.com</span>
+                    <span className="font-medium">upepoecosystem@gmail.com</span>
                   </a>
                   
                   <a
@@ -291,28 +291,6 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              {/* Quick Stats */}
-              <div className="card bg-gradient-to-br from-primary-600 to-accent-500 text-white">
-                <h3 className="text-2xl font-bold mb-6">Join Our Growing Community</h3>
-                <div className="grid grid-cols-2 gap-6">
-                  <div>
-                    <div className="text-4xl font-bold mb-1">30K+</div>
-                    <div className="text-white/80">Members</div>
-                  </div>
-                  <div>
-                    <div className="text-4xl font-bold mb-1">500+</div>
-                    <div className="text-white/80">Mentors</div>
-                  </div>
-                  <div>
-                    <div className="text-4xl font-bold mb-1">50+</div>
-                    <div className="text-white/80">Countries</div>
-                  </div>
-                  <div>
-                    <div className="text-4xl font-bold mb-1">24/7</div>
-                    <div className="text-white/80">Active</div>
-                  </div>
-                </div>
-              </div>
             </div>
           </div>
         </div>
